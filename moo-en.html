@@ -1,0 +1,61 @@
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<head>
+ <title> The Minimum Strategy and the Strongest Strategy of the Number Guessing Game MOO </title>
+</head>
+
+<body>
+<hr>
+ <h1> The Minimum Strategy and the Strongest Strategy of the Number Guessing Game MOO</h1>
+<hr>
+
+We calculated a fixed strategy that minimizes the average number of guesses (minimum strategy) for the number-guessing game MOO by exhaustive search. And 
+we presented this research at the 3rd Game Programming Symposium (1996/9/20-22, Hakone).
+
+
+<p>
+    MOO is a popular number-guessing game that has been called by various names such as Hit &amp; Blow, Cow &amp; Bull. The rules of the game are as follows. 
+<ul>
+<li> Two players write on a piece of paper a four-digit number (hereafter called a MOO number) consisting of numbers different from each other and keep it out of sight of both players. The first digit may be a zero, as in 0586. 
+
+<li> Each player takes turns asking a MOO number to guess the number of MOOs written by the opponent. The opponent responds with the number of bulls, whose locations and numbers are the same, and cows, whose numbers are the same but their locations are different, from the hidden MOO numbers written. Calculating the number of bulls and cows from two MOO numbers is called the MOO product below. If you guess the MOO number written by your opponent, you will get four bulls.
+
+<li> The player who gets four bulls with fewer guesses wins. If the number of guesses is equal, the game is a tie.
+</ul>
+
+We used exhaustive search to find the fixed strategy that minimizes the average number of guesses and the strongest strategy to play this game.
+<p>
+To calculate those strategies, we used the following techniques.
+<ul>
+<li> Data representation for faster execution
+<li> Elimination of Equivalent guesses
+<li> Pruning
+</ul>
+
+<p>
+    The search program for estimating the lower bound of the total number of questions for a given set of MOO numbers is divided into estimate.c (when 10 different numbers appear in the set) and <a href="estimate_n.c"> estimate_n.c </a>(when there are 10 different numbers in the set) and <a href="estimate_n.c"> estimate_n.c </a> (in other cases). 
+<p>
+
+    The program to find the minimum question strategy is <a href="find_sol.c"> find_sol.c </a>. The total number of questions (for all 5040 inputs) with the minimum question strategy is 26274, so the average number of questions is 5.213. Although this is a small improvement over the best strategy reported before this study, with a total number of 26347 questions (average number of questions 5.226), it is significant that it proves that there is no strategy with a smaller number of questions.
+<hr>
+The minimum strategy obtained using this program is <a href="answer.all">answer.all</a>. The source files of a Java MOO player programs using the minimum question strategy are <a href="moo.java"> moo.java </a> and <a href="mootable.java"> mootable.java </a>.
+<p>
+
+    The program to find the fixed strategy that maximizes the win rate for the minimum question strategy is <a
+    href="find_sol_next.c"> find_sol_next.c</a>. The resulting strategy is different from the minimum-question strategy, but it is the strongest strategy among the fixed strategies (no strategy has a winning ratio greater than 0.5 against this strategy). This strongest strategy is
+    <a href="n-answer.all">n-answer.all</a>. 
+<p>
+    <a href="find_sol.c"> find_sol.c </a> and <a href="find_sol_next.c">find_sol_next.c"</a> use the common header file <a
+        href="hit.h">hit.h</a>.
+        <hr>
+        <h2>References</h2>
+        <ul>
+            <li>Tetsuro Tanaka, An optimal MOO strategy, Proceedings of the 3rd Game Programming Workshop (1996) 202-209
+(<a href="https://www.tanaka.ecc.u-tokyo.ac.jp/ktanaka/papers/gpw96.pdf">Original Paper(In Japanese)</a>, <a href="https://arxiv.org/abs/2207.04845">English version(arxiv.org)</a>)</li>
+        </ul>
+        
+        
+<address>ktanaka _at_ ecc.u-tokyo.ac.jp</address>
+    </body>
+<hr>
+
+
